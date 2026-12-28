@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1M-Token Hidden-Fact Retrieval — HorizonKV Lab</title>
+<style>
+  :root {
+    --bg: #080b14;
+    --panel: #101628;
+    --border: #253152;
+    --text: #e8eefc;
+    --muted: #93a4cc;
+    --violet: #a78bfa;
+    --emerald: #10b981;
+    --rose: #f43f5e;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 28px; line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; }
+  .title-block h1 { font-size: 24px; font-weight: 800; }
+  .title-block p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 28px; font-weight: 800; margin-top: 4px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; }
+  .panel h2 { font-size: 17px; margin-bottom: 14px; }
+  .ribbon { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+  .marker { border: 1px solid var(--border); border-radius: 12px; padding: 12px 10px; text-align: center; background: #0c1220; }
+  .marker.hit { border-color: var(--emerald); }
+  .marker.miss { border-color: var(--rose); }
+  .marker .depth { font-size: 11.5px; color: var(--muted); }
+  .marker .code { font-size: 12px; font-weight: 700; margin: 6px 0; word-break: break-word; color: #fff; }
+  .marker .state { font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .marker.hit .state { color: var(--emerald); }
+  .marker.miss .state { color: var(--rose); }
+  .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .bar-box { background: #0c1220; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .bar-box h3 { font-size: 14px; margin-bottom: 10px; color: #fff; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .track { height: 14px; border-radius: 999px; background: #1d2742; overflow: hidden; margin-bottom: 12px; }
+  .fill { height: 100%; border-radius: 999px; }
+  .note { font-size: 13px; color: var(--muted); background: #0c1220; border-left: 3px solid var(--amber); padding: 12px 14px; border-radius: 8px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } .ribbon { grid-template-columns: repeat(4, minmax(0,1fr)); } .chart-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-block">
+      <h1>1M-Token Hidden-Fact Retrieval</h1>
+      <p>Corpus Excerpt: War &amp; Peace + 8 Planted Facts · Nanbeige Reference + HKV Cache Scale Reference</p>
+    </div>
+    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+      <rect x="4" y="4" width="40" height="40" rx="11" fill="#1b1535" stroke="#a78bfa" stroke-width="2.5"/>
+      <path d="M13 24h22M24 13v22" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="24" cy="24" r="5" fill="#a78bfa"/>
+    </svg>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="lbl">Planted Facts Found</div><div class="val" style="color:#10b981">7 / 8</div></div>
+    <div class="kpi"><div class="lbl">Depths Tested</div><div class="val" style="color:#a78bfa">5% – 96%</div></div>
+    <div class="kpi"><div class="lbl">HKV Active KV (610K MLA)</div><div class="val" style="color:#22d3ee">50 MiB</div></div>
+    <div class="kpi"><div class="lbl">Cold Resume Open</div><div class="val" style="color:#f59e0b">17.0 ms</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Depth Recall Ribbon (8 Planted Facts)</h2>
+    <div class="ribbon">
+      <div class="marker hit"><div class="depth">5%</div><div class="code">Borealis-1812-K9</div><div class="state">Matched</div></div>
+      <div class="marker hit"><div class="depth">18%</div><div class="code">AMBER-442</div><div class="state">Matched</div></div>
+      <div class="marker hit"><div class="depth">33%</div><div class="code">MZ-780-W</div><div class="state">Matched</div></div>
+      <div class="marker hit"><div class="depth">49%</div><div class="code">BARO-OCT9</div><div class="state">Matched</div></div>
+      <div class="marker hit"><div class="depth">64%</div><div class="code">Krasny-Ford-19</div><div class="state">Matched</div></div>
+      <div class="marker miss"><div class="depth">77%</div><div class="code">RIDGE-3S2L</div><div class="state">Partial</div></div>
+      <div class="marker hit"><div class="depth">88%</div><div class="code">VIAL-1104-R</div><div class="state">Matched</div></div>
+      <div class="marker hit"><div class="depth">96%</div><div class="code">HORIZON-END-8841</div><div class="state">Matched</div></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Memory Footprint Comparison (Upstream Receipt vs. Local Check)</h2>
+    <div class="chart-grid">
+      <div class="bar-box">
+        <h3>Qwen4-35B @ 1M Tokens (Full-Attn GPU KV)</h3>
+        <div class="bar-label"><span>Stock Full KV</span><span>25.00 GiB</span></div>
+        <div class="track"><div class="fill" style="width:100%;background:#f43f5e"></div></div>
+        <div class="bar-label"><span>HorizonKV Active Full-Attn KV</span><span>10.00 MiB (51 MiB total)</span></div>
+        <div class="track"><div class="fill" style="width:4%;background:#10b981"></div></div>
+      </div>
+      <div class="bar-box">
+        <h3>Windows RTX 5070 Synthetic MLA @ 610K</h3>
+        <div class="bar-label"><span>Stock MLA Cache</span><span>40,210 MiB</span></div>
+        <div class="track"><div class="fill" style="width:100%;background:#f59e0b"></div></div>
+        <div class="bar-label"><span>HorizonKV GPU KV</span><span>50 MiB</span></div>
+        <div class="track"><div class="fill" style="width:3%;background:#a78bfa"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <strong>Observation:</strong> Fact #6 at 77% depth (<code>RIDGE-3S2L</code>) returned the lantern description without the exact dash-separated code string on the first pass. NVMe cold data occupies ~10.70 GiB at 1M tokens for Qwen4-class caches and is kept separate from local Nanbeige 3B inference.
+  </div>
+</div>
+</body>
+</html>

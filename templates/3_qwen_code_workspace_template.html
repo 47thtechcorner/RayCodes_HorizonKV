@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qwen Code v0.33.1 Multi-Workspace Report</title>
+<style>
+  :root {
+    --bg: #071115;
+    --panel: #0e1e25;
+    --border: #1d3c47;
+    --text: #e6f5f8;
+    --muted: #8ab4be;
+    --cyan: #22d3ee;
+    --amber: #f59e0b;
+    --green: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 28px; line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  header { display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; }
+  header h1 { font-size: 24px; font-weight: 800; }
+  header p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .ws-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .ws-card { background: var(--panel); border: 1px solid var(--border); border-top: 4px solid var(--cyan); border-radius: 14px; padding: 18px; }
+  .ws-card h3 { font-size: 17px; margin-bottom: 6px; }
+  .ws-card p { font-size: 13.5px; color: var(--muted); }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; }
+  .panel h2 { font-size: 17px; margin-bottom: 12px; }
+  .body-text { font-size: 14px; color: #d6eef2; display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 900px) { .ws-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Qwen Code v0.33.1 — Multi-Workspace Inspection</h1>
+      <p>{{subtitle}}</p>
+    </div>
+    <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+      <circle cx="23" cy="23" r="18" fill="#081a21" stroke="#22d3ee" stroke-width="2.5"/>
+      <circle cx="23" cy="14" r="4" fill="#f59e0b"/>
+      <circle cx="15" cy="29" r="4" fill="#10b981"/>
+      <circle cx="31" cy="29" r="4" fill="#22d3ee"/>
+    </svg>
+  </header>
+  <section class="ws-grid">{{workspaces}}</section>
+  <section class="panel">
+    <h2>Git State, Session Resume &amp; Cache Replay</h2>
+    <div class="body-text">{{summary}}</div>
+  </section>
+</div>
+</body>
+</html>

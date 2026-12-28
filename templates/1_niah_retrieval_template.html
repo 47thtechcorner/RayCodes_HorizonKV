@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1M-Token Hidden-Fact Retrieval — HorizonKV Lab</title>
+<style>
+  :root {
+    --bg: #080b14;
+    --panel: #101628;
+    --border: #253152;
+    --text: #e8eefc;
+    --muted: #93a4cc;
+    --violet: #a78bfa;
+    --emerald: #10b981;
+    --rose: #f43f5e;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 28px; line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; }
+  .title-block h1 { font-size: 24px; font-weight: 800; }
+  .title-block p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 28px; font-weight: 800; margin-top: 4px; color: var(--violet); }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; }
+  .panel h2 { font-size: 17px; margin-bottom: 14px; }
+  .ribbon { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+  .marker { border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; background: #0c1220; }
+  .marker.hit { border-color: var(--emerald); }
+  .marker.miss { border-color: var(--rose); }
+  .marker .depth { font-size: 12px; color: var(--muted); }
+  .marker .code { font-size: 13px; font-weight: 700; margin: 6px 0; word-break: break-word; }
+  .marker .state { font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .marker.hit .state { color: var(--emerald); }
+  .marker.miss .state { color: var(--rose); }
+  .content-box { font-size: 14px; color: #dbe5ff; display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } .ribbon { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-block">
+      <h1>1M-Token Hidden-Fact Retrieval</h1>
+      <p>{{subtitle}}</p>
+    </div>
+    <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+      <rect x="4" y="4" width="38" height="38" rx="10" fill="#1b1535" stroke="#a78bfa" stroke-width="2.5"/>
+      <path d="M12 23h22M23 12v22" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="23" cy="23" r="5" fill="#a78bfa"/>
+    </svg>
+  </header>
+  <section class="kpis">{{kpis}}</section>
+  <section class="panel">
+    <h2>Depth Recall Ribbon (8 Planted Facts)</h2>
+    <div class="ribbon">{{ribbon}}</div>
+  </section>
+  <section class="panel">
+    <h2>Memory Comparison &amp; Run Summary</h2>
+    <div class="content-box">{{summary}}</div>
+  </section>
+</div>
+</body>
+</html>

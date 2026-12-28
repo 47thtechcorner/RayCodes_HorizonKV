@@ -1,0 +1,45 @@
+=== LONG-CONTEXT CORPUS SPECIFICATION (WAR & PEACE + PUBLIC DOMAIN STREAM) ===
+Target Scaling Ladder: 64K -> 128K -> 256K -> 610K -> 1,048,576 tokens
+Source Base: Project Gutenberg #2600 (Leo Tolstoy, War and Peace) + companion public-domain chapters
+
+[BOOK EXCERPT — OPENING ANCHOR]
+"Well, Prince, so Genoa and Lucca are now just family estates of the Buonapartes.
+But I warn you, if you don't tell me that this means war, if you still try to defend
+the infamies and horrors perpetrated by that Antichrist—I really believe he is Antichrist—
+I will have nothing more to do with you and you are no longer my friend, no longer my
+'faithful slave,' as you call yourself!"
+
+[PLANTED FACT #1 @ 5% DEPTH]
+ARCHIVAL-CODE-NORTH: The brass astrolabe recovered from the cedar chest in Tula carried
+the engraving "Borealis-1812-K9" and was cataloged under Shelf 4B.
+
+[PLANTED FACT #2 @ 18% DEPTH]
+SIGNAL-KEY-AMBER: Courier Mikhail delivered the sealed dispatch to Smolensk station at
+04:37 AM with wax seal index "AMBER-442".
+
+[PLANTED FACT #3 @ 33% DEPTH]
+DEPOT-MANIFEST-WEST: Fourteen oak supply crates left Kaluga depot bound for Mozhaisk,
+each stenciled with batch mark "MZ-780-W".
+
+[PLANTED FACT #4 @ 49% DEPTH]
+OBSERVATORY-NOTE-MID: On the ninth evening of October, the barometric needle rested at
+752.4 mmHg inside the Moscow brick annex, logged as "BARO-OCT9".
+
+[PLANTED FACT #5 @ 64% DEPTH]
+ARCHIVE-STAMP-EAST: The translator's margin ledger recorded an alternate spelling of the
+river crossing tollbooth: "Krasny-Ford-19".
+
+[PLANTED FACT #6 @ 77% DEPTH]
+TELEMETRY-TOKEN-LATE: A lantern relay flashed three short and two long pulses from the
+ridge tower marked "RIDGE-3S2L" before midnight.
+
+[PLANTED FACT #7 @ 88% DEPTH]
+INVENTORY-TAG-DEEP: The reserve medicine satchel stowed beneath the third wagon seat
+held glass vial number "VIAL-1104-R".
+
+[PLANTED FACT #8 @ 96% DEPTH]
+FINAL-PASSKEY-END: Before sealing the winter manuscript, the archivist penciled the
+closing verification key "HORIZON-END-8841" inside the back flyleaf.
+
+=== RETRIEVAL PROMPT ===
+Find all eight hidden facts in this material. Give each answer with its supporting passage and explain where it appears.
